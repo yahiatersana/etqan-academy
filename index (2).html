@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية إتقان | منصة التعليم والتدريب الأونلاين</title>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #0ea5e9;
+            --accent-bg: #eef2ff;
+        }
+
+        html.dark {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #38bdf8;
+            --accent-bg: #1e1b4b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .theme-btn {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 70px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-bg);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 28px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-visual {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 24px;
+            padding: 40px;
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.25);
+        }
+
+        .hero-visual-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 30px 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-visual h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Sections */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-alt {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        .section-header h2 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* Grid Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .section-alt .card {
+            background-color: var(--bg-main);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .course-banner {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .banner-code { background: linear-gradient(135deg, #4f46e5, #818cf8); }
+        .banner-design { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+        .banner-marketing { background: linear-gradient(135deg, #059669, #34d399); }
+
+        .course-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Features */
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background-color: var(--accent-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 36px;
+            position: relative;
+        }
+
+        .price-card.featured {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #fbbf24;
+            color: #0f172a;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 16px 0;
+        }
+
+        .plan-price span {
+            font-size: 0.95rem;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .plan-list {
+            list-style: none;
+            margin: 24px 0 32px;
+        }
+
+        .plan-list li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .btn-white {
+            background-color: #ffffff;
+            color: var(--primary);
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-white:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero, .grid-3, .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 2.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">📚 أكاديمية إتقان</a>
+            <nav>
+                <a href="#home">الرئيسية</a>
+                <a href="#courses">أحدث الكورسات</a>
+                <a href="#features">لماذا إتقان؟</a>
+                <a href="#pricing">الباقات</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-btn" title="تبديل الوضع الليلي">🌓</button>
+                <a href="#courses" class="btn btn-primary">ابدأ التعلم</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="home" class="hero">
+            <div>
+                <span class="badge">🚀 أكثر من ١٥,٠٠٠ متدرب عربي</span>
+                <h1>طوّر مهاراتك الرقمية وابدأ <span>مسارك المهني</span> بثقة</h1>
+                <p>تعلّم البرمجة، التصميم، والتسويق الرقمي من خلال مسارات تدريبية عملية باللغة العربية مع نخبة من أفضل المدربين في الوطن العربي.</p>
+                <div class="hero-btns">
+                    <a href="#courses" class="btn btn-primary">تصفح الكورسات</a>
+                    <a href="#features" class="btn btn-outline">اكتشف المميزات</a>
+                </div>
+                <div class="stats">
+                    <div>
+                        <div class="stat-num">+120</div>
+                        <div class="stat-label">كورس تدريبي</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">+45</div>
+                        <div class="stat-label">مدرب خبير</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">4.9/5</div>
+                        <div class="stat-label">تقييم الطلاب</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-visual-box">
+                    <div style="font-size: 3.5rem; margin-bottom: 12px;">🎓</div>
+                    <h3>مسارات تعليمية متكاملة</h3>
+                    <p style="opacity: 0.9; font-size: 0.95rem;">تطبيق عملي، مشاريع حقيقية، وشهادات معتمدة تؤهلك لسوق العمل مباشرة.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section id="courses" class="section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>أحدث المسارات التدريبية</h2>
+                <p>اختر المجال الذي يناسب شغفك وابدأ التطبيق العملي من اليوم الأول</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="course-banner banner-code">
+                        <span class="course-tag">البرمجة</span>
+                        💻
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span>⏱️ 24 ساعة تدريبية</span>
+                            <span>⭐ 4.9 (320 تقييم)</span>
+                        </div>
+                        <h3 class="card-title">احتراف تطوير واجهات الويب Front-End</h3>
+                        <p class="card-desc">تعلم بناء مواقع عصرية ومتجاوبة من الصفر باستخدام HTML5, CSS3 و JavaScript.</p>
+                        <div class="card-footer">
+                            <span class="price">$39</span>
+                            <a href="#pricing" class="btn btn-outline" style="padding: 6px 14px;">التفاصيل ←</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="course-banner banner-design">
+                        <span class="course-tag">التصميم</span>
+                        🎨
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span>⏱️ 18 ساعة تدريبية</span>
+                            <span>⭐ 4.8 (210 تقييم)</span>
+                        </div>
+                        <h3 class="card-title">تصميم تجربة وواجهة المستخدم UI/UX</h3>
+                        <p class="card-desc">دليلك الشامل لتصميم تطبيقات ومواقع سهلة الاستخدام واحتراف أداة Figma بالكامل.</p>
+                        <div class="card-footer">
+                            <span class="price">$45</span>
+                            <a href="#pricing" class="btn btn-outline" style="padding: 6px 14px;">التفاصيل ←</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="course-banner banner-marketing">
+                        <span class="course-tag">التسويق</span>
+                        📈
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span>⏱️ 15 ساعة تدريبية</span>
+                            <span>⭐ 4.9 (185 تقييم)</span>
+                        </div>
+                        <h3 class="card-title">إدارة الحملات الإعلانية والتسويق الرقمي</h3>
+                        <p class="card-desc">تعلم كيف تبني خطة تسويقية ناجحة وتدير إعلانات ممولة تحقق أعلى عائد استثماري.</p>
+                        <div class="card-footer">
+                            <span class="price">$29</span>
+                            <a href="#pricing" class="btn btn-outline" style="padding: 6px 14px;">التفاصيل ←</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>لماذا تتعلم مع إتقان؟</h2>
+                <p>نوفر لك بيئة تعليمية متكاملة تضمن لك الاستفادة القصوى</p>
+            </div>
+            <div class="grid-3">
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3 class="card-title">مشاريع تطبيقية حقيقية</h3>
+                    <p class="card-desc">كل كورس يحتوي على مشاريع عملية تبنيها بنفسك لتضيفها مباشرة إلى معرض أعمالك.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3 class="card-title">شهادات إتمام معتمدة</h3>
+                    <p class="card-desc">احصل على شهادة إتمام إلكترونية برقم تسلسلي يمكنك إضافتها لحسابك على LinkedIn.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="card-title">متابعة مستمرة مع المدربين</h3>
+                    <p class="card-desc">مجتمع تفاعلي للإجابة على جميع استفساراتك ومراجعة الكود والتصميمات الخاصة بك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>خطط اشتراك تناسب الجميع</h2>
+                <p>استثمر في مستقبلك اليوم بأسعار مرنة</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>العضوية الشهرية</h3>
+                    <div class="plan-price">$19 <span>/ شهرياً</span></div>
+                    <ul class="plan-list">
+                        <li>✅ وصول غير محدود لجميع الكورسات</li>
+                        <li>✅ تحميل ملفات المشاريع والمصادر</li>
+                        <li>✅ شهادات إتمام لجميع الدورات</li>
+                    </ul>
+                    <a href="#home" class="btn btn-outline" style="width: 100%; text-align: center;">اشترك الآن</a>
+                </div>
+                <div class="price-card featured">
+                    <span class="featured-badge">الأكثر توفيراً</span>
+                    <h3>العضوية السنوية</h3>
+                    <div class="plan-price">$149 <span>/ سنوياً</span></div>
+                    <ul class="plan-list">
+                        <li>✅ كل مميزات العضوية الشهرية</li>
+                        <li>✅ جلسات توجيه فردية مع المدربين</li>
+                        <li>✅ مراجعة السيرة الذاتية ومعرض الأعمال</li>
+                    </ul>
+                    <a href="#home" class="btn btn-white">اشترك الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 أكاديمية إتقان. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+        });
+    </script>
+</body>
+</html>
